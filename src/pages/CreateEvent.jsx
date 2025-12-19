@@ -22,7 +22,7 @@ const CreateEvent = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await axios.post('http://localhost:4000/api/events', formData, { withCredentials: true });
+            await axios.post('https://goticketz-server.onrender.com/api/events', formData, { withCredentials: true });
             toast.success('Event created successfully');
             navigate('/');
         } catch (error) {

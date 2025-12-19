@@ -9,7 +9,7 @@ const Dashboard = () => {
     useEffect(() => {
         const fetchTickets = async () => {
             try {
-                const res = await axios.get('http://localhost:4000/api/tickets/my-tickets', { withCredentials: true });
+                const res = await axios.get('https://goticketz-server.onrender.com/api/tickets/my-tickets', { withCredentials: true });
                 setTickets(res.data);
             } catch (error) {
                 console.error('Error fetching tickets:', error);
@@ -23,7 +23,7 @@ const Dashboard = () => {
     const handleCancel = async (ticketId) => {
         if (!window.confirm('Are you sure you want to cancel this ticket?')) return;
         try {
-            await axios.post(`http://localhost:4000/api/tickets/cancel/${ticketId}`, {}, { withCredentials: true });
+            await axios.post(`https://goticketz-server.onrender.com/api/tickets/cancel/${ticketId}`, {}, { withCredentials: true });
             toast.success('Ticket cancelled successfully');
             // Refresh tickets
             setTickets(tickets.map(t => t._id === ticketId ? { ...t, status: 'cancelled' } : t));

@@ -13,7 +13,7 @@ export const AuthProvider = ({ children }) => {
         // Check if user is logged in
         const checkUser = async () => {
             try {
-                const res = await axios.get('http://localhost:4000/api/auth/me', {
+                const res = await axios.get('https://goticketz-server.onrender.com/api/auth/me', {
                     withCredentials: true
                 });
                 setUser(res.data.user);
@@ -31,7 +31,7 @@ export const AuthProvider = ({ children }) => {
 
     const login = async (email, password) => {
         try {
-            const res = await axios.post('http://localhost:4000/api/auth/login', { email, password }, {
+            const res = await axios.post('https://goticketz-server.onrender.com/api/auth/login', { email, password }, {
                 withCredentials: true // Important for cookies
             });
             setUser(res.data.user);
@@ -44,7 +44,7 @@ export const AuthProvider = ({ children }) => {
 
     const register = async (name, email, password) => {
         try {
-            await axios.post('http://localhost:4000/api/auth/register', { name, email, password });
+            await axios.post('https://goticketz-server.onrender.com/api/auth/register', { name, email, password });
             return { success: true };
         } catch (error) {
             return { success: false, message: error.response?.data?.message || 'Registration failed' };
@@ -53,7 +53,7 @@ export const AuthProvider = ({ children }) => {
 
     const logout = async () => {
         try {
-            await axios.post('http://localhost:4000/api/auth/logout', {}, {
+            await axios.post('https://goticketz-server.onrender.com/api/auth/logout', {}, {
                 withCredentials: true
             });
             setUser(null);

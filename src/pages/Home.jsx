@@ -14,7 +14,7 @@ const Home = () => {
     const fetchEvents = async (query = '') => {
         setLoading(true);
         try {
-            const res = await axios.get(`http://localhost:4000/api/events?search=${query}`);
+            const res = await axios.get(`https://goticketz-server.onrender.com/api/events?search=${query}`);
             setEvents(res.data);
         } catch (error) {
             console.error('Error fetching events:', error);
@@ -35,7 +35,7 @@ const Home = () => {
     const handleDelete = async (eventId) => {
         if (!window.confirm('Are you sure you want to delete this event?')) return;
         try {
-            await axios.delete(`http://localhost:4000/api/events/${eventId}`, { withCredentials: true });
+            await axios.delete(`https://goticketz-server.onrender.com/api/events/${eventId}`, { withCredentials: true });
             toast.success('Event deleted successfully');
             setEvents(events.filter(e => e._id !== eventId));
         } catch (error) {

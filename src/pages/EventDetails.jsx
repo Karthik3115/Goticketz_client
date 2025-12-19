@@ -16,7 +16,7 @@ const EventDetails = () => {
     useEffect(() => {
         const fetchEvent = async () => {
             try {
-                const res = await axios.get(`http://localhost:4000/api/events/${id}`);
+                const res = await axios.get(`https://goticketz-server.onrender.com/api/events/${id}`);
                 setEvent(res.data);
             } catch (error) {
                 console.error('Error fetching event:', error);
@@ -48,7 +48,7 @@ const EventDetails = () => {
         }
 
         try {
-            await axios.post('http://localhost:4000/api/tickets/book', {
+            await axios.post('https://goticketz-server.onrender.com/api/tickets/book', {
                 eventId: id,
                 seatNumbers: selectedSeats
             }, { withCredentials: true });
@@ -63,7 +63,7 @@ const EventDetails = () => {
     const handleDelete = async () => {
         if (!window.confirm('Are you sure you want to delete this event?')) return;
         try {
-            await axios.delete(`http://localhost:4000/api/events/${id}`, { withCredentials: true });
+            await axios.delete(`https://goticketz-server.onrender.com/api/events/${id}`, { withCredentials: true });
             toast.success('Event deleted successfully');
             navigate('/');
         } catch (error) {
@@ -128,10 +128,10 @@ const EventDetails = () => {
                             const rating = e.target.rating.value;
                             const comment = e.target.comment.value;
                             try {
-                                await axios.post(`http://localhost:4000/api/events/${id}/reviews`, { rating, comment }, { withCredentials: true });
+                                await axios.post(`https://goticketz-server.onrender.com/api/events/${id}/reviews`, { rating, comment }, { withCredentials: true });
                                 toast.success('Review added!');
                                 // Refresh event
-                                const res = await axios.get(`http://localhost:4000/api/events/${id}`);
+                                const res = await axios.get(`https://goticketz-server.onrender.com/api/events/${id}`);
                                 setEvent(res.data);
                                 e.target.reset();
                             } catch (error) {
