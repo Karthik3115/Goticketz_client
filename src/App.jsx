@@ -8,6 +8,7 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import EventDetails from './pages/EventDetails';
 import CreateEvent from './pages/CreateEvent';
+import AdminMovies from './pages/AdminMovies';
 
 function App() {
     return (
@@ -20,6 +21,8 @@ function App() {
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/event/:id" element={<EventDetails />} />
                 <Route path="/create-event" element={<CreateEvent />} />
+                <Route path="/admin/movies" element={<AdminMovies />} />
+                <Route path="/admin/edit-event/:id" element={<CreateEvent />} />
             </Routes>
             <ToastContainer position="bottom-right" />
         </div>

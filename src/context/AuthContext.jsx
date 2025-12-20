@@ -1,5 +1,5 @@
 import { createContext, useState, useEffect, useContext } from 'react';
-import axios from 'axios';
+import api from '../api';
 
 const AuthContext = createContext();
 
@@ -13,9 +13,7 @@ export const AuthProvider = ({ children }) => {
         // Check if user is logged in
         const checkUser = async () => {
             try {
-                const res = await axios.get('https://goticketz-server.onrender.com/api/auth/me', {
-                    withCredentials: true
-                });
+                const res = await api.get('/auth/me');
                 setUser(res.data.user);
                 localStorage.setItem('user', JSON.stringify(res.data.user));
             } catch (error) {
@@ -31,9 +29,7 @@ export const AuthProvider = ({ children }) => {
 
     const login = async (email, password) => {
         try {
-            const res = await axios.post('https://goticketz-server.onrender.com/api/auth/login', { email, password }, {
-                withCredentials: true // Important for cookies
-            });
+            const res = await api.post('/auth/login', { email, password });
             setUser(res.data.user);
             localStorage.setItem('user', JSON.stringify(res.data.user));
             return { success: true };
@@ -44,7 +40,7 @@ export const AuthProvider = ({ children }) => {
 
     const register = async (name, email, password) => {
         try {
-            await axios.post('https://goticketz-server.onrender.com/api/auth/register', { name, email, password });
+            await api.post('/auth/register', { name, email, password });
             return { success: true };
         } catch (error) {
             return { success: false, message: error.response?.data?.message || 'Registration failed' };
@@ -53,9 +49,7 @@ export const AuthProvider = ({ children }) => {
 
     const logout = async () => {
         try {
-            await axios.post('https://goticketz-server.onrender.com/api/auth/logout', {}, {
-                withCredentials: true
-            });
+            await api.post('/auth/logout', {});
             setUser(null);
             localStorage.removeItem('user');
         } catch (error) {

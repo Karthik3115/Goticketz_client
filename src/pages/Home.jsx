@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api';
 import EventCard from '../components/EventCard';
 import HeroCarousel from '../components/HeroCarousel';
 import { useAuth } from '../context/AuthContext';
@@ -14,7 +14,7 @@ const Home = () => {
     const fetchEvents = async (query = '') => {
         setLoading(true);
         try {
-            const res = await axios.get(`https://goticketz-server.onrender.com/api/events?search=${query}`);
+            const res = await api.get(`/events?search=${query}`);
             setEvents(res.data);
         } catch (error) {
             console.error('Error fetching events:', error);
@@ -35,7 +35,7 @@ const Home = () => {
     const handleDelete = async (eventId) => {
         if (!window.confirm('Are you sure you want to delete this event?')) return;
         try {
-            await axios.delete(`https://goticketz-server.onrender.com/api/events/${eventId}`, { withCredentials: true });
+            await api.delete(`/events/${eventId}`);
             toast.success('Event deleted successfully');
             setEvents(events.filter(e => e._id !== eventId));
         } catch (error) {

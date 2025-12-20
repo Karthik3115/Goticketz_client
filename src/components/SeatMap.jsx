@@ -17,20 +17,23 @@ const SeatMap = ({ seats, selectedSeats, onToggle }) => {
                 {Object.keys(rows).sort().map(rowKey => (
                     <div key={rowKey} className="seat-row">
                         <span className="row-label">{rowKey}</span>
-                        {rows[rowKey].sort((a, b) => parseInt(a.seatNumber.substring(1)) - parseInt(b.seatNumber.substring(1))).map(seat => {
+                        {rows[rowKey].sort((a, b) => parseInt(a.seatNumber.substring(1)) - parseInt(b.seatNumber.substring(1))).map((seat, index) => {
                             const isBooked = seat.status === 'booked';
                             const isSelected = selectedSeats.includes(seat.seatNumber);
+                            const seatNum = parseInt(seat.seatNumber.substring(1));
 
                             return (
-                                <button
-                                    key={seat.seatNumber}
-                                    className={`seat-item ${isBooked ? 'booked' : ''} ${isSelected ? 'selected' : ''}`}
-                                    onClick={() => !isBooked && onToggle(seat.seatNumber)}
-                                    disabled={isBooked}
-                                    title={seat.seatNumber}
-                                >
-                                    {seat.seatNumber.substring(1)}
-                                </button>
+                                <React.Fragment key={seat.seatNumber}>
+                                    {seatNum === 11 && <div className="seat-gap"></div>}
+                                    <button
+                                        className={`seat-item ${isBooked ? 'booked' : ''} ${isSelected ? 'selected' : ''}`}
+                                        onClick={() => !isBooked && onToggle(seat.seatNumber)}
+                                        disabled={isBooked}
+                                        title={seat.seatNumber}
+                                    >
+                                        {seatNum}
+                                    </button>
+                                </React.Fragment>
                             );
                         })}
                     </div>
