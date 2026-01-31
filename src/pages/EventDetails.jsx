@@ -47,17 +47,17 @@ const EventDetails = () => {
             return;
         }
 
-        try {
-            await api.post('/tickets/book', {
+        // Navigate to payment page with booking details
+        navigate('/payment', {
+            state: {
                 eventId: id,
-                seatNumbers: selectedSeats
-            });
-
-            toast.success('Ticket booked successfully!');
-            navigate('/dashboard');
-        } catch (error) {
-            toast.error(error.response?.data?.message || 'Booking failed');
-        }
+                eventTitle: event.title,
+                eventDate: event.date,
+                eventLocation: event.location,
+                selectedSeats,
+                totalAmount: event.price * selectedSeats.length
+            }
+        });
     };
 
     const handleDelete = async () => {

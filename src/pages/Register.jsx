@@ -4,13 +4,13 @@ import { useAuth } from '../context/AuthContext';
 import { toast } from 'react-toastify';
 
 const Register = () => {
-    const [formData, setFormData] = useState({ name: '', email: '', password: '' });
+    const [formData, setFormData] = useState({ name: '', email: '', password: '', role: 'user' });
     const { register } = useAuth();
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        const result = await register(formData.name, formData.email, formData.password);
+        const result = await register(formData.name, formData.email, formData.password, formData.role);
         if (result.success) {
             toast.success('Registration successful! Please login.');
             navigate('/login');
@@ -44,6 +44,14 @@ const Register = () => {
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     required
                 />
+                <select
+                    value={formData.role}
+                    onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                    required
+                >
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
                 <button type="submit" className="btn-primary">Register</button>
             </form>
         </div>
